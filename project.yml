@@ -1,0 +1,58 @@
+name: GAdd
+options:
+  bundleIdPrefix: com.uri
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+packages:
+  KeyboardShortcuts:
+    url: https://github.com/sindresorhus/KeyboardShortcuts
+    from: "2.0.0"
+targets:
+  GAdd:
+    type: application
+    platform: macOS
+    sources:
+      - path: GAdd
+    info:
+      path: GAdd/Info.plist
+      properties:
+        CFBundleName: GAdd
+        CFBundleDisplayName: GAdd
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSUIElement: true
+        LSMinimumSystemVersion: "$(MACOSX_DEPLOYMENT_TARGET)"
+        NSCalendarsFullAccessUsageDescription: "GAdd writes events you dictate into your selected calendar."
+        NSCalendarsUsageDescription: "GAdd writes events you dictate into your selected calendar."
+        NSHumanReadableCopyright: ""
+        NSPrincipalClass: NSApplication
+        NSMainStoryboardFile: ""
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.uri.gadd
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: NO
+        GENERATE_INFOPLIST_FILE: NO
+        COMBINE_HIDPI_IMAGES: YES
+    dependencies:
+      - package: KeyboardShortcuts
+  GAddTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests/GAddTests
+    dependencies:
+      - target: GAdd
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.uri.gadd.tests
+        GENERATE_INFOPLIST_FILE: YES
